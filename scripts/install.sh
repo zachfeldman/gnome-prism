@@ -172,7 +172,6 @@ CURSOR_SETTINGS_TEMPLATE="${REPO_ROOT}/apps/cursor/gnome-prism-settings.json"
 TILIX_THEME_SCRIPT="${REPO_ROOT}/apps/tilix/install.sh"
 MIXXX_SKIN_SCRIPT="${REPO_ROOT}/apps/mixxx/install.sh"
 GHOSTTY_THEME_SRC="${REPO_ROOT}/apps/ghostty/${THEME_NAME}"
-WEZTERM_CONFIG_SCRIPT="${REPO_ROOT}/apps/wezterm/install.sh"
 GHOSTTY_CONFIG_SCRIPT="${REPO_ROOT}/apps/ghostty/install.sh"
 
 THEME_DEST_LEGACY="${PREFIX}/.themes/${THEME_NAME}"
@@ -672,21 +671,6 @@ if [[ "${PREFIX}" == "${HOME}" ]] && [[ -f "${MIXXX_SKIN_SCRIPT}" ]]; then
     echo "Applied Mixxx skin."
   else
     echo "Warning: Mixxx skin install failed; quit Mixxx and re-run ${MIXXX_SKIN_SCRIPT}." >&2
-  fi
-fi
-
-# Optional WezTerm config symlink.
-if [[ "${PREFIX}" == "${HOME}" ]] && [[ -f "${WEZTERM_CONFIG_SCRIPT}" ]]; then
-  echo
-  echo "=== WEZTERM CONFIG ==="
-  if command -v wezterm >/dev/null 2>&1 || [[ -d "${HOME}/.config/wezterm" ]]; then
-    if bash "${WEZTERM_CONFIG_SCRIPT}"; then
-      echo "Applied WezTerm config."
-    else
-      echo "Warning: WezTerm config install failed; continuing install." >&2
-    fi
-  else
-    echo "WezTerm not installed; skipping config setup."
   fi
 fi
 
