@@ -1,0 +1,38 @@
+# gnome-prism color scheme (mirrors apps/tilix/gnome-prism.json)
+background = #000000
+foreground = #bda7f0
+
+palette = 0=#000000
+palette = 1=#ff7447
+palette = 2=#7ec9a0
+palette = 3=#ffcc66
+palette = 4=#a8c4ff
+palette = 5=#bda7f0
+palette = 6=#89ddff
+palette = 7=#e3d9ff
+palette = 8=#555555
+palette = 9=#ff8f6b
+palette = 10=#a0dbb8
+palette = 11=#ffd999
+palette = 12=#c0d4ff
+palette = 13=#cab8f5
+palette = 14=#b0e8ff
+palette = 15=#f5f0ff
+
+# Match Tilix system font (Ubuntu Sans Mono 13pt)
+font-family = Ubuntu Sans Mono
+font-size = 13
+
+# Match Tilix background-transparency-percent=11
+background-opacity = 0.89
+
+# Scrollback (Tilix: scrollback-unlimited=true; ~10M bytes ≈ 100k lines)
+scrollback-limit = 10000000
+
+# Keybindings matching Tilix customizations
+# copy/paste/new-window are already Ghostty defaults on Linux;
+# listed here for explicitness and to match ctrl+shift+f for find
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = ctrl+shift+n=new_window
+keybind = ctrl+shift+f=search

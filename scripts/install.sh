@@ -173,6 +173,7 @@ TILIX_THEME_SCRIPT="${REPO_ROOT}/apps/tilix/install.sh"
 MIXXX_SKIN_SCRIPT="${REPO_ROOT}/apps/mixxx/install.sh"
 GHOSTTY_THEME_SRC="${REPO_ROOT}/apps/ghostty/${THEME_NAME}"
 WEZTERM_CONFIG_SCRIPT="${REPO_ROOT}/apps/wezterm/install.sh"
+GHOSTTY_CONFIG_SCRIPT="${REPO_ROOT}/apps/ghostty/install.sh"
 
 THEME_DEST_LEGACY="${PREFIX}/.themes/${THEME_NAME}"
 THEME_DEST_XDG="${PREFIX}/.local/share/themes/${THEME_NAME}"
@@ -686,6 +687,21 @@ if [[ "${PREFIX}" == "${HOME}" ]] && [[ -f "${WEZTERM_CONFIG_SCRIPT}" ]]; then
     fi
   else
     echo "WezTerm not installed; skipping config setup."
+  fi
+fi
+
+# Optional Ghostty config symlink.
+if [[ "${PREFIX}" == "${HOME}" ]] && [[ -f "${GHOSTTY_CONFIG_SCRIPT}" ]]; then
+  echo
+  echo "=== GHOSTTY CONFIG ==="
+  if command -v ghostty >/dev/null 2>&1 || [[ -d "${HOME}/.config/ghostty" ]]; then
+    if bash "${GHOSTTY_CONFIG_SCRIPT}"; then
+      echo "Applied Ghostty config."
+    else
+      echo "Warning: Ghostty config install failed; continuing install." >&2
+    fi
+  else
+    echo "Ghostty not installed; skipping config setup."
   fi
 fi
 
