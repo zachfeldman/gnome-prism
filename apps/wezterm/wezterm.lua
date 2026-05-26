@@ -54,12 +54,24 @@ config.colors = {
 config.font = wezterm.font('Ubuntu Sans Mono')
 config.font_size = 13.0
 
+-- XWayland DPI: tell WezTerm the display is 96 DPI so font sizes match
+-- what Tilix renders (Tilix uses GTK/Cairo which defaults to 96 DPI on X11)
+config.dpi = 96.0
+
 -- Disable native Wayland: WezTerm 20240203 crashes on Wayland with scale_factor=2
 -- (odd-height buffer rejected by compositor); XWayland works fine.
 config.enable_wayland = false
 
 -- Match Tilix background-transparency-percent=11 → 89% opaque
 config.window_background_opacity = 0.89
+
+-- Remove default padding so text starts at the edge like Tilix
+config.window_padding = {
+  left = 2,
+  right = 2,
+  top = 2,
+  bottom = 2,
+}
 
 -- Scrollbar (Tilix: show-scrollbar=true)
 config.enable_scroll_bar = true
@@ -70,19 +82,19 @@ config.tab_bar_at_bottom = false
 config.hide_tab_bar_if_only_one_tab = false
 
 -- Tab title: "{index}: {cwd}" matching Tilix's "${id}: ${directory}"
+-- current_working_dir is a WezTerm Url object (not a plain table/string)
 wezterm.on('format-tab-title', function(tab)
-  local cwd = tab.active_pane.current_working_dir
-  if cwd then
-    if type(cwd) == 'table' then
-      cwd = cwd.file_path
-    end
+  local url = tab.active_pane.current_working_dir
+  local cwd
+  if url then
+    cwd = url.file_path or tostring(url)
     cwd = cwd:gsub('/$', '')
     local home = os.getenv('HOME') or ''
     if home ~= '' then
       cwd = cwd:gsub('^' .. home, '~')
     end
   else
-    cwd = '?'
+    cwd = tab.active_pane.title or '?'
   end
   return (tab.tab_index + 1) .. ': ' .. cwd
 end)
