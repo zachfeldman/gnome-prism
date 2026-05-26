@@ -29,10 +29,6 @@ background-opacity = 0.89
 # Scrollback (Tilix: scrollback-unlimited=true; ~10M bytes ≈ 100k lines)
 scrollback-limit = 10000000
 
-# Keybindings matching Tilix customizations
-# copy/paste/new-window are already Ghostty defaults on Linux;
-# listed here for explicitness and to match ctrl+shift+f for find
-keybind = ctrl+shift+c=copy_to_clipboard
-keybind = ctrl+shift+v=paste_from_clipboard
-keybind = ctrl+shift+n=new_window
-keybind = ctrl+shift+f=search
+# Keybindings: Ghostty's Linux defaults already match Tilix's customizations:
+# ctrl+shift+c = copy, ctrl+shift+v = paste, ctrl+shift+n = new_window,
+# ctrl+shift+f = start_search — no overrides needed.
