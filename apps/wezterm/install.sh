@@ -20,3 +20,10 @@ fi
 
 ln -sf "${CONFIG_SRC}" "${CONFIG_DEST}"
 echo "Linked WezTerm config: ${CONFIG_DEST} → ${CONFIG_SRC}"
+
+# WezTerm 20240203 Flatpak crashes on Wayland with scale_factor=2 (odd-height
+# buffer rejected by compositor). Force XWayland via a user Flatpak env override.
+if command -v flatpak >/dev/null 2>&1 && flatpak list --app 2>/dev/null | grep -q org.wezfurlong.wezterm; then
+  flatpak override --user --env=WAYLAND_DISPLAY="" org.wezfurlong.wezterm
+  echo "Applied Flatpak env override: WAYLAND_DISPLAY= (forces XWayland)"
+fi

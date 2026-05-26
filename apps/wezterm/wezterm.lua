@@ -54,10 +54,6 @@ config.colors = {
 config.font = wezterm.font('Ubuntu Sans Mono')
 config.font_size = 13.0
 
--- Disable native Wayland: WezTerm 20240203 crashes on Wayland with scale_factor=2
--- (odd-height buffer rejected by compositor); XWayland works fine.
-config.enable_wayland = false
-
 -- Match Tilix background-transparency-percent=11 → 89% opaque
 config.window_background_opacity = 0.89
 
