@@ -54,10 +54,6 @@ config.colors = {
 config.font = wezterm.font('Ubuntu Sans Mono')
 config.font_size = 13.0
 
--- XWayland DPI: tell WezTerm the display is 96 DPI so font sizes match
--- what Tilix renders (Tilix uses GTK/Cairo which defaults to 96 DPI on X11)
-config.dpi = 96.0
-
 -- Disable native Wayland: WezTerm 20240203 crashes on Wayland with scale_factor=2
 -- (odd-height buffer rejected by compositor); XWayland works fine.
 config.enable_wayland = false
