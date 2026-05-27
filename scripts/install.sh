@@ -173,6 +173,7 @@ TILIX_THEME_SCRIPT="${REPO_ROOT}/apps/tilix/install.sh"
 MIXXX_SKIN_SCRIPT="${REPO_ROOT}/apps/mixxx/install.sh"
 GHOSTTY_THEME_SRC="${REPO_ROOT}/apps/ghostty/${THEME_NAME}"
 GHOSTTY_CONFIG_SCRIPT="${REPO_ROOT}/apps/ghostty/install.sh"
+GHOSTTY_DESKTOP_SRC="${GHOSTTY_DESKTOP_SRC:-/usr/share/applications/com.mitchellh.ghostty.desktop}"
 
 THEME_DEST_LEGACY="${PREFIX}/.themes/${THEME_NAME}"
 THEME_DEST_XDG="${PREFIX}/.local/share/themes/${THEME_NAME}"
@@ -190,6 +191,8 @@ SIGNAL_DESKTOP_DEST="${APPS_DEST}/signal-desktop_signal-desktop.desktop"
 FACTORY_RESET_DESKTOP_DEST="${APPS_DEST}/factory-reset-tools_factory-reset-tools.desktop"
 FIRMWARE_UPDATER_DESKTOP_DEST="${APPS_DEST}/firmware-updater_firmware-updater.desktop"
 FIRMWARE_UPDATER_APP_DESKTOP_DEST="${APPS_DEST}/firmware-updater_firmware-updater-app.desktop"
+YUBICO_DESKTOP_DEST="${APPS_DEST}/com.yubico.yubioath.desktop"
+GHOSTTY_DESKTOP_DEST="${APPS_DEST}/com.mitchellh.ghostty.desktop"
 FIREFOX_USERCHROME_SCRIPT="${SCRIPT_DIR}/apply_firefox_userchrome.sh"
 VIVALDI_THEME_SCRIPT="${SCRIPT_DIR}/apply_vivaldi_theme.sh"
 BOTTOM_PANEL_SCRIPT="${SCRIPT_DIR}/setup_bottom_panel.sh"
@@ -567,6 +570,35 @@ if [[ -n "${YUBICO_DESKTOP}" ]]; then
     fi
   fi
   echo "Installed themed Yubico Authenticator icons"
+fi
+
+# Ghostty ships its own icon in hicolor which takes visual priority over the icon
+# theme when the theme's SVG renders transparently in some GNOME Shell versions.
+# Override the desktop entry to point Icon= at our PNG directly so the themed
+# icon always wins regardless of the icon-theme lookup order.
+if [[ -f "${GHOSTTY_DESKTOP_SRC}" ]]; then
+  echo
+  echo "=== APP ICON OVERRIDES (Ghostty) ==="
+  mkdir -p "${APPS_DEST}"
+  GHOSTTY_ICON_PATH="${ICONS_DEST_XDG}/256x256/apps/com.mitchellh.ghostty.png"
+  python3 - <<'PY' "${GHOSTTY_DESKTOP_SRC}" "${GHOSTTY_DESKTOP_DEST}" "${GHOSTTY_ICON_PATH}"
+import pathlib
+import re
+import sys
+
+src = pathlib.Path(sys.argv[1])
+dest = pathlib.Path(sys.argv[2])
+icon_path = sys.argv[3]
+text = src.read_text(encoding="utf-8")
+
+if re.search(r"^Icon=.*$", text, flags=re.M):
+    text = re.sub(r"^Icon=.*$", f"Icon={icon_path}", text, flags=re.M)
+else:
+    text += f"\nIcon={icon_path}\n"
+
+dest.write_text(text, encoding="utf-8")
+PY
+  echo "Installed Ghostty desktop override to ${GHOSTTY_DESKTOP_DEST}"
 fi
 
 # Optional Cursor settings merge.
