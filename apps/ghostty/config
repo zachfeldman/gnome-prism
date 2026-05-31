@@ -29,6 +29,12 @@ background-opacity = 0.89
 # Scrollback (Tilix: scrollback-unlimited=true; ~10M bytes ≈ 100k lines)
 scrollback-limit = 10000000
 
+cursor-style = block
+# Prevent shell integration from overriding cursor-style back to bar
+shell-integration-features = no-cursor
+
 # Keybindings: Ghostty's Linux defaults already match Tilix's customizations:
 # ctrl+shift+c = copy, ctrl+shift+v = paste, ctrl+shift+n = new_window,
 # ctrl+shift+f = start_search — no overrides needed.
+# ctrl+shift+l = clear screen (Toshy maps Cmd+L → Ctrl+Shift+L, matching Tilix behavior)
+keybind = ctrl+shift+l=clear_screen
