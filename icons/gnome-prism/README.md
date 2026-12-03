@@ -28,6 +28,7 @@ This icon theme inherits from `Adwaita` and ships custom overrides.
 - `cursor.png`
 - `google-sheets.png`
 - `spotify.png`
+- `spotifast.svg` / `spotifast.png`
 - `signal-desktop.png`
 - `vivaldi.png`
 - `org.gnome.eog.png` (Eye of GNOME / Images)
