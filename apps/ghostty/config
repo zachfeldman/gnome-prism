@@ -19,9 +19,10 @@ palette = 13=#cab8f5
 palette = 14=#b0e8ff
 palette = 15=#f5f0ff
 
-# Match Tilix system font (Ubuntu Sans Mono 13pt)
-font-family = Ubuntu Sans Mono
-font-size = 13
+# Match the Tilix profile font (DM Mono 14pt). gnome-prism installs DM Mono;
+# Ubuntu Sans Mono isn't packaged outside Ubuntu, so Ghostty fell back elsewhere.
+font-family = DM Mono
+font-size = 14
 
 # Match Tilix background-transparency-percent=11
 background-opacity = 0.89
