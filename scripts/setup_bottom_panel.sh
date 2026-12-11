@@ -25,7 +25,7 @@ DTP_MONITOR_ID="0"
 # selectors these overrides target and break the taskbar styling with no error
 # logged. Bump this only after re-verifying the overrides against the new
 # version's appIcons.js/taskbar.js/panel.js/stylesheet.css.
-DTP_PINNED_VERSION="v73"
+DTP_PINNED_VERSION="v74"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -49,9 +49,23 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+# If the installed Dash to Panel isn't the pinned version (for example v73
+# left over after the pin moved to v74 for GNOME 51), reinstall it: an older
+# release may not declare support for this GNOME Shell and won't load.
+DTP_EXISTING_PATH="${HOME}/.local/share/gnome-shell/extensions/dash-to-panel@jderose9.github.com"
+if [[ "${SKIP_INSTALL}" -eq 0 ]] && [[ -f "${DTP_EXISTING_PATH}/metadata.json" ]]; then
+  DTP_EXISTING_VERSION="$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('version', ''))" "${DTP_EXISTING_PATH}/metadata.json" 2>/dev/null || true)"
+  if [[ "v${DTP_EXISTING_VERSION}" != "${DTP_PINNED_VERSION}" ]]; then
+    echo "Dash to Panel v${DTP_EXISTING_VERSION} is installed but ${DTP_PINNED_VERSION} is pinned; reinstalling."
+    # The previous run made the directory read-only; the installer needs to replace it.
+    chmod -R u+w "${DTP_EXISTING_PATH}" 2>/dev/null || true
+    FORCE_DTP_REINSTALL=1
+  fi
+fi
+
 # Auto-detect an existing Dash to Panel install and skip all install
 # steps (including apt-get update) when it is already present.
-if [[ "${SKIP_INSTALL}" -eq 0 ]]; then
+if [[ "${SKIP_INSTALL}" -eq 0 ]] && [[ "${FORCE_DTP_REINSTALL:-0}" -eq 0 ]]; then
   if command -v gnome-extensions >/dev/null 2>&1; then
     if gnome-extensions list | awk '/dash-to-panel/ {found=1} END {exit !found}'; then
       echo "Dash to Panel extension already present; skipping installation phase."

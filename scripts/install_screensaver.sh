@@ -19,7 +19,7 @@ Installs into:
   <prefix>/.local/share/gnome-shell/extensions/${EXT_UUID}
 
 This script:
-  - detects your distro (Ubuntu/Debian via apt, Fedora via dnf) and installs
+  - detects your distro (Ubuntu/Debian via apt, Fedora via dnf, Arch via pacman) and installs
     the GStreamer good/bad/ugly plugin packages the extension needs for
     broad video codec support, warning (not failing) if a package is
     unavailable for your distro/version;
@@ -75,6 +75,13 @@ install_packages_dnf() {
     || echo "Warning: failed to install one or more GStreamer packages via dnf." >&2
 }
 
+install_packages_pacman() {
+  echo "Installing GStreamer packages via pacman (requires sudo)..."
+  sudo pacman -S --needed --noconfirm \
+    gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav \
+    || echo "Warning: failed to install one or more GStreamer packages via pacman." >&2
+}
+
 # Only install system packages for the active user install, not test/scratch
 # prefixes -- mirrors the PREFIX == HOME guard used elsewhere in the installer
 # for sudo/system-wide actions.
@@ -84,8 +91,10 @@ elif command -v apt-get >/dev/null 2>&1 || command -v apt >/dev/null 2>&1; then
   install_packages_apt
 elif command -v dnf >/dev/null 2>&1; then
   install_packages_dnf
+elif command -v pacman >/dev/null 2>&1; then
+  install_packages_pacman
 else
-  echo "Warning: no supported package manager (apt/dnf) detected." >&2
+  echo "Warning: no supported package manager (apt/dnf/pacman) detected." >&2
   echo "Install GStreamer's good/bad/ugly plugin packages for your distribution" >&2
   echo "manually. See README.md for details." >&2
 fi
